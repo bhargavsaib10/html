@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bhargav Sai</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: a player profile. Jersey-back hero (name over the shirt number 18), then a team sheet where each interest is a position on a pitch. */
+  :root {
+    --bg: #f1f5ee;
+    --fg: #10211a;
+    --muted: #485c51;
+    --card: #ffffff;
+    --line: rgba(16, 33, 26, 0.18);
+    --turf: #0e4a35;
+    --on-turf: #f4f7ef;
+    --flare: #ffd02e;
+    --on-flare: #1a1500;
+    --pitch: #1b6b45;
+    --pitch-alt: #217a4f;
+    --pitch-line: rgba(244, 247, 239, 0.7);
+    --code-str: #a8e6c3;
+
+    --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+    --body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a1913;
+      --fg: #e7efe4;
+      --muted: #9bb2a4;
+      --card: #10281f;
+      --line: rgba(231, 239, 228, 0.18);
+      --turf: #14684a;
+      --pitch: #134d34;
+      --pitch-alt: #175a3b;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a1913;
+    --fg: #e7efe4;
+    --muted: #9bb2a4;
+    --card: #10281f;
+    --line: rgba(231, 239, 228, 0.18);
+    --turf: #14684a;
+    --pitch: #134d34;
+    --pitch-alt: #175a3b;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; box-shadow: 0 0 0 5px var(--flare); }
+
+  .label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: center;
+    padding-block: clamp(2rem, 6vw, 4.5rem);
+  }
+  .hero-copy { min-width: 0; display: flex; flex-direction: column; gap: 1.4rem; }
+  h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(3.8rem, 13vw, 9rem);
+    line-height: 0.86;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  h1 span { display: block; }
+  h1 .hl {
+    display: inline-block;
+    background: linear-gradient(transparent 64%, var(--flare) 64% 92%, transparent 92%);
+    padding-right: 0.12em;
+  }
+  .intro { margin: 0; max-width: 52ch; font-size: 1.1rem; }
+
+  .facts { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; margin: 0; }
+  .facts div { display: flex; flex-direction: column; gap: 0.1rem; }
+  .facts dt { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: 1.9rem; line-height: 1; text-transform: uppercase; }
+
+  .scoreboard {
+    margin: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    background: var(--turf);
+    color: var(--on-turf);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    padding: 1rem 1.25rem;
+    border-radius: 2px;
+  }
+  .scoreboard .k { color: var(--flare); }
+  .scoreboard .s { color: var(--code-str); }
+  .scoreboard .p { opacity: 0.6; }
+
+  .jersey { margin: 0; justify-self: center; width: 100%; max-width: 360px; }
+  .jersey svg { display: block; width: 100%; height: auto; }
+  .jersey .shirt { fill: var(--turf); }
+  .jersey .trim { fill: var(--flare); }
+  .jersey .collar { fill: none; stroke: var(--on-turf); stroke-width: 5; stroke-linecap: round; }
+  .jersey .shadow { fill: var(--fg); opacity: 0.12; }
+  .jersey text { fill: var(--on-turf); font-family: var(--display); text-anchor: middle; }
+  .jersey .jname { font-size: 24px; font-weight: 700; letter-spacing: 4px; }
+  .jersey .jnum { font-size: 205px; font-weight: 900; }
+
+  /* Team sheet */
+  .sheet-section { padding-block: clamp(2rem, 5vw, 3.5rem); border-top: 2px solid var(--fg); }
+  .sheet-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 2rem; }
+  h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .sheet-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+
+  .pitch { margin: 0; }
+  .pitch svg { display: block; width: 100%; height: auto; }
+  .pitch .grass { fill: var(--pitch); }
+  .pitch .stripe { fill: var(--pitch-alt); }
+  .pitch .mark { fill: none; stroke: var(--pitch-line); stroke-width: 1.5; }
+  .pitch .bench { fill: var(--card); stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .pitch .bench-label { font-family: var(--mono); font-size: 8px; letter-spacing: 1.5px; fill: var(--muted); text-anchor: middle; }
+  .pitch .pname { font-family: var(--mono); font-size: 8.5px; font-weight: 600; letter-spacing: 1px; fill: var(--on-turf); stroke: var(--pitch); stroke-width: 3px; paint-order: stroke; }
+  .pitch .pname.mid { text-anchor: middle; fill: var(--fg); stroke: var(--bg); }
+  .dot { cursor: pointer; }
+  .dot .ring { fill: none; stroke: var(--flare); stroke-width: 2; opacity: 0; }
+  .dot .body { fill: var(--on-turf); stroke: var(--turf); stroke-width: 2; }
+  .dot .pos { font-family: var(--mono); font-size: 9px; font-weight: 600; fill: var(--turf); text-anchor: middle; }
+  .dot-in { transform-box: fill-box; transform-origin: center; transition: transform 0.2s ease; }
+  .dot.on .dot-in { transform: scale(1.25); }
+  .dot.on .ring { opacity: 1; }
+  .dot.on .body { fill: var(--flare); }
+  .dot.on .pos { fill: var(--on-flare); }
+
+  .sheet { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .slot {
+    display: grid;
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.25rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+    cursor: default;
+    transition: background 0.2s ease;
+  }
+  .slot.on { background: var(--card); }
+  .tag {
+    align-self: start;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 0.35rem 0;
+    border: 1.5px solid var(--fg);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .slot.on .tag { background: var(--flare); border-color: var(--flare); color: var(--on-flare); }
+  .slot h3 { margin: 0 0 0.3rem; font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1; text-transform: uppercase; }
+  .slot p { margin: 0; max-width: 54ch; color: var(--muted); }
+  .slot.on p { color: var(--fg); }
+
+  footer { border-top: 2px solid var(--fg); padding-block: 1.5rem 2.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .jersey { max-width: 300px; justify-self: start; }
+    .sheet-grid { grid-template-columns: minmax(0, 1fr); }
+    .pitch { max-width: 340px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot-in, .slot, .tag { transition: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="label">Player profile</p>
+      <h1><span>Bhargav</span><span class="hl">Sai</span></h1>
+      <p class="intro">Hi, I’m Bhargav Sai. I’m 18 and a student at KLU, building my skills in programming and technology and turning ideas into real projects. I play football, and I binge-watch to unwind.</p>
+      <dl class="facts">
+        <div><dt>Age</dt><dd>18</dd></div>
+        <div><dt>University</dt><dd>KLU</dd></div>
+        <div><dt>Plays</dt><dd>Football</dd></div>
+      </dl>
+      <pre class="scoreboard" aria-label="Profile written as code"><span class="p">const</span> bhargav = {
+  <span class="k">age</span>: <span class="s">18</span>,
+  <span class="k">studies</span>: <span class="s">"KLU"</span>,
+  <span class="k">plays</span>: <span class="s">"football"</span>,
+  <span class="k">offThePitch</span>: <span class="s">"binge-watching"</span>
+};</pre>
+    </div>
+
+    <figure class="jersey">
+      <svg viewBox="0 0 400 450" role="img" aria-label="Football shirt with the name Bhargav Sai above the number 18">
+        <ellipse class="shadow" cx="200" cy="437" rx="120" ry="8"/>
+        <path class="shirt" d="M120 22 L160 8 Q200 42 240 8 L280 22 L372 82 L336 152 L290 127 L290 424 L110 424 L110 127 L64 152 L28 82 Z"/>
+        <polygon class="trim" points="372,82 336,152 322,143 358,73"/>
+        <polygon class="trim" points="28,82 64,152 78,143 42,73"/>
+        <path class="collar" d="M160 12 Q200 46 240 12"/>
+        <text class="jname" x="200" y="165">BHARGAV SAI</text>
+        <text class="jnum" x="200" y="352">18</text>
+      </svg>
+    </figure>
+  </header>
+
+  <main>
+    <section class="sheet-section" aria-labelledby="sheet-title">
+      <div class="sheet-head">
+        <h2 id="sheet-title">Team sheet</h2>
+        <p class="label">Formation 1-1-1 · one on the bench</p>
+      </div>
+
+      <div class="sheet-grid">
+        <figure class="pitch">
+          <svg viewBox="0 0 340 420" role="img" aria-label="Pitch diagram placing programming up front, football in midfield, reading in defence and binge-watching on the bench">
+            <rect class="grass" x="16" y="16" width="228" height="388"/>
+            <rect class="stripe" x="16" y="16" width="228" height="64"/>
+            <rect class="stripe" x="16" y="144" width="228" height="64"/>
+            <rect class="stripe" x="16" y="272" width="228" height="64"/>
+            <g class="mark">
+              <rect x="16" y="16" width="228" height="388"/>
+              <line x1="16" y1="210" x2="244" y2="210"/>
+              <circle cx="130" cy="210" r="34"/>
+              <rect x="60" y="16" width="140" height="62"/>
+              <rect x="95" y="16" width="70" height="24"/>
+              <rect x="60" y="342" width="140" height="62"/>
+              <rect x="95" y="380" width="70" height="24"/>
+            </g>
+            <rect class="bench" x="254" y="150" width="70" height="120"/>
+            <text class="bench-label" x="289" y="143">BENCH</text>
+
+            <g class="dot" data-k="prog" transform="translate(130 110)" tabindex="0" role="button" aria-label="Programming, striker">
+              <g class="dot-in"><circle class="ring" r="22"/><circle class="body" r="15"/><text class="pos" y="3">ST</text></g>
+            </g>
+            <text class="pname" x="154" y="113">PROGRAMMING</text>
+
+            <g class="dot" data-k="foot" transform="translate(130 210)" tabindex="0" role="button" aria-label="Football, midfield">
+              <g class="dot-in"><circle class="ring" r="22"/><circle class="body" r="15"/><text class="pos" y="3">CM</text></g>
+            </g>
+            <text class="pname" x="154" y="213">FOOTBALL</text>
+
+            <g class="dot" data-k="read" transform="translate(130 325)" tabindex="0" role="button" aria-label="Reading, centre back">
+              <g class="dot-in"><circle class="ring" r="22"/><circle class="body" r="15"/><text class="pos" y="3">CB</text></g>
+            </g>
+            <text class="pname" x="154" y="328">READING</text>
+
+            <g class="dot" data-k="binge" transform="translate(289 196)" tabindex="0" role="button" aria-label="Binge-watching, substitute">
+              <g class="dot-in"><circle class="ring" r="22"/><circle class="body" r="15"/><text class="pos" y="3">SUB</text></g>
+            </g>
+            <text class="pname mid" x="289" y="238">BINGE</text>
+            <text class="pname mid" x="289" y="250">WATCHING</text>
+          </svg>
+        </figure>
+
+        <ol class="sheet">
+          <li class="slot" data-k="prog" tabindex="0">
+            <span class="tag">ST</span>
+            <div>
+              <h3>Programming</h3>
+              <p>I love coding and solving problems. I keep exploring new languages and tools, and I build small projects to practise what I learn.</p>
+            </div>
+          </li>
+          <li class="slot" data-k="foot" tabindex="0">
+            <span class="tag">CM</span>
+            <div>
+              <h3>Football</h3>
+              <p>I play regularly. It’s where I learn teamwork, discipline and how to stay focused under pressure.</p>
+            </div>
+          </li>
+          <li class="slot" data-k="read" tabindex="0">
+            <span class="tag">CB</span>
+            <div>
+              <h3>Reading</h3>
+              <p>I read to pick up new things and see how other people think.</p>
+            </div>
+          </li>
+          <li class="slot" data-k="binge" tabindex="0">
+            <span class="tag">SUB</span>
+            <div>
+              <h3>Binge-watching</h3>
+              <p>Away from the pitch and the keyboard, a good series and some snacks is my idea of a perfect break.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="label">Full time</p>
+    <p class="label">Bhargav Sai · KLU · 2026</p>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var slots = Array.prototype.slice.call(document.querySelectorAll(".slot"));
+    var dots = Array.prototype.slice.call(document.querySelectorAll(".dot"));
+    function setOn(k) {
+      slots.forEach(function (s) { s.classList.toggle("on", s.getAttribute("data-k") === k); });
+      dots.forEach(function (d) { d.classList.toggle("on", d.getAttribute("data-k") === k); });
+    }
+    slots.concat(dots).forEach(function (el) {
+      var k = el.getAttribute("data-k");
+      el.addEventListener("mouseenter", function () { setOn(k); });
+      el.addEventListener("focus", function () { setOn(k); });
+      el.addEventListener("click", function () { setOn(k); });
+    });
+    setOn("prog");
+  })();
+</script>
+
+</body>
+</html>

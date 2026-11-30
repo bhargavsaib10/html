@@ -1,0 +1,102 @@
+1.html is a web development programming used to  create static web sites
+
+example : YouTube , CRICBUZZ , and KLUERP.
+
+**2.the structurer of html program :
+
+HTML programme is a collection of different tax
+
+3.every tag must have must maintain open and close
+
+ex**:**
+---------------------------------------
+<html>....open tag
+</html>...this is a close tag
+---------------------------------------
+<head>
+</head>
+---------------------------------------
+structure of a html program
+
+<!doctype>
+-
+<html>
+
+<title>
+
+</title>
+
+<h2></h2>
+<h3></h3>
+<h4></h4>
+**<h5></h5>
+<h6></h6>\\\\\\\*\\\\\\\*
+
+<h1> FULL STACK WEB DEVOLOPMENT </h1>
+<H3> SUB HEADING </H3>
+
+---------------------------------------
+
+MY NAME IS BHARGAV SAI I  AM FROM CSE1 DEPT
+<p> my name is Bhargav sai <br> I am from cse1 dept</p>
+<br>..... self ended tag
+<hr> it is also a self ended tag
+
+
+Q . write an html program to display an employee table with the following details
+empid
+empsalary
+empiamge
+edit
+delete
+
+sol)
+<table>....</table>
+<tr>....</tr> table row
+<th>......</th> table heading
+<td>......</td>table data
+
+
+
+image tag :
+after creating the folder ,place an image into the folder .
+i have given an image in telegram,download that image and pace that image into the folder s15
+after paste the image into folder ,kindly check the name of the image
+Ex) my image is :image .webp
+how to display an image on web page ?
+<img src=" name of the image along with extention
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------============================================================================================================================================================================================
+
+list:
+
+
+what is an purpose abbr tag in html:
+<h3 style="background-color: rgb(8, 205, 245) ;text-align: center;">Example of abbrivation tag </h3>
+<p><abbr title="Hyper Text Markup Language">HTML</abbr></p>
+<p><abbr title="Cascading Style Sheet">CSS</abbr></p>
+<p><abbr title="JavaScript">JS</abbr></p>
+</h3>
+<h3>this is an example of strike tag</h3>
+<p><s> this is an striked text</s></p>
+<p><strike>This is an strike through text</strike></p>
+<u>this is an underlined text</u>
+<strong>this is an bold text</strong>
+this is a  bold text <br><br>
+<p>i want to write a chemical formula for water :H<sub>2</sub>O</p>
+
+      </body>
+</html>
+forms in html :
+forms used to create login and registeration pages etc:
+
+<lable>Enter your name <?lable>:
+<input type ="text">
+<lable> enter your password</lable>
+<input type ="password">
